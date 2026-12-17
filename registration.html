@@ -13,12 +13,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>VIP Registration | V & S Garba</title>
-    
+
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="favicon.png">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
-    
+
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -33,14 +33,25 @@
             padding: 40px 15px; color: #333;
         }
         @keyframes bgMove { 0% {background-position: 0% 50%;} 50% {background-position: 100% 50%;} 100% {background-position: 0% 50%;} }
-        
+
+        /* --- Preloader + scroll progress (premium entrance, non-invasive) --- */
+        #preloader { position: fixed; inset: 0; background: #fff8f0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; transition: opacity 0.6s ease, visibility 0.6s ease; }
+        #preloader.hide { opacity: 0; visibility: hidden; }
+        .loader-ring { width: 64px; height: 64px; border: 4px solid rgba(255, 87, 34, 0.15); border-top-color: #ff5722; border-radius: 50%; animation: loaderSpin 0.9s linear infinite; }
+        @keyframes loaderSpin { to { transform: rotate(360deg); } }
+        .loader-text { font-weight: 700; letter-spacing: 2px; color: #c62828; text-transform: uppercase; font-size: 0.9rem; }
+        #scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: linear-gradient(90deg, #ff5722, #d4af37); z-index: 1100; transition: width 0.1s ease-out; }
+        .back-to-top { position: fixed; bottom: 30px; right: 30px; width: 46px; height: 46px; border-radius: 50%; background: #2C1810; color: #d4af37; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; text-decoration: none; opacity: 0; visibility: hidden; transition: 0.3s; z-index: 999; box-shadow: 0 10px 30px rgba(255, 87, 34, 0.2); }
+        .back-to-top.show { opacity: 1; visibility: visible; }
+        .back-to-top:hover { background: #ff5722; color: white; }
+
         .main-container { width: 100%; max-width: 900px; margin: auto; position: relative; }
         .glass-card {
             background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(20px);
             border-radius: 25px; padding: 40px; box-shadow: 0 25px 60px rgba(0,0,0,0.20);
             border: 1px solid rgba(255,255,255,0.5);
         }
-        
+
         .logo-area { text-align: center; margin-bottom: 25px; }
         .logo-area img { width: 100px; filter: drop-shadow(0 5px 15px rgba(0,0,0,0.2)); }
         .logo-area h2 { color: #c62828; font-weight: 800; font-size: 1.8rem; margin-top: 10px; }
@@ -73,7 +84,7 @@
 
         .student-block { background: #fdfdfd; border: 2px solid #ffeedd; padding: 20px; border-radius: 15px; margin-bottom: 20px; }
         .student-block h4 { color: #ff5722; margin-bottom: 15px; }
-        
+
         .row-2, .row-3 { display: grid; gap: 15px; margin-bottom: 15px; }
         .row-2 { grid-template-columns: 1fr 1fr; }
         .row-3 { grid-template-columns: 1fr 1fr 1fr; }
@@ -83,7 +94,7 @@
         .input-group input, .input-group select { width: 100%; padding: 10px 10px 10px 35px; border: 2px solid #ddd; border-radius: 8px; font-size: 14px; outline: none; }
         .input-group input:focus, .input-group select:focus { border-color: #ff5722; }
         .input-group i { position: absolute; left: 12px; top: 35px; color: #888; font-size: 14px; }
-        
+
         .phone-box { display: flex; align-items: center; border: 2px solid #ddd; border-radius: 8px; overflow: hidden; background: #fff; position: relative; margin-top: 5px; }
         .phone-box:focus-within { border-color: #ff5722; }
         .phone-box select { width: 100px; padding: 10px 5px 10px 30px; border: none; background: #f9f9f9; outline: none; font-size: 13px; font-weight: 600; }
@@ -118,14 +129,20 @@
         .receipt-total h3 { margin: 0; font-size: 22px; color: #ff5722; }
         .receipt-rules { font-size: 10.5px; color: #555; background: #f9f9f9; padding: 10px; border-radius: 6px; margin-top: 12px; line-height: 1.5; border-left: 3px solid #c62828; text-align: left; }
 
-        @media(max-width: 768px) { .row-3, .row-2, .type-grid { grid-template-columns: 1fr; } .line{width:20px;} }
+        @media(max-width: 768px) { .row-3, .row-2, .type-grid { grid-template-columns: 1fr; } .line{width:20px;} .back-to-top { bottom: 18px; right: 18px; } }
     </style>
 </head>
 <body>
 
+    <div id="preloader">
+        <div class="loader-ring"></div>
+        <div class="loader-text">V&amp;S Garba</div>
+    </div>
+    <div id="scroll-progress"></div>
+
     <div class="main-container">
         <div class="glass-card">
-            
+
             <div class="logo-area">
                 <img src="favicon.png" alt="V&S Logo" onerror="this.src='https://via.placeholder.com/100?text=V%26S'">
                 <h2>Secure Your Spot</h2>
@@ -141,7 +158,7 @@
             </div>
 
             <form id="vipRegistrationForm" novalidate>
-                
+
                 <div id="step1" class="form-step active-step">
                     <h3 class="section-title">Select Registration Type</h3>
                     <div class="type-grid">
@@ -154,7 +171,7 @@
                             <h3>Group Entry</h3>
                         </div>
                     </div>
-                    
+
                     <div id="group-count-box" style="display: none; margin-top: 25px; text-align: center;">
                         <label style="font-weight: bold; font-size: 16px;">How many students in group?</label><br>
                         <span style="font-size: 12px; color: #c62828;">(Minimum 5 persons required for Group Entry)</span><br>
@@ -162,7 +179,7 @@
                     </div>
 
                     <h3 class="section-title" style="margin-top: 40px;">Choose Membership Plan</h3>
-                    
+
                     <div class="type-grid" id="pricingCards"></div>
 
                     <div class="btn-flex">
@@ -222,7 +239,7 @@
                             <option value="Cash">Cash (Pay at Class)</option>
                         </select>
                     </div>
-                    
+
                     <div class="btn-flex">
                         <button type="button" class="btn btn-secondary" onclick="changeStep(2)">Back</button>
                         <button type="submit" class="btn btn-primary" id="submitBtn">Generate Token & Book <i class="fas fa-check-circle"></i></button>
@@ -270,12 +287,12 @@
             <p style="font-size:14px; margin-top:10px;">Sending details securely. Please wait.</p>
         </div>
     </div>
-    
+
     <div class="overlay" id="successOverlay" style="align-items: flex-start; padding-top: 20px; overflow-y: auto;">
         <div class="popup-box" style="max-width: 450px; margin: auto; padding: 30px 20px;">
             <i class="fas fa-check-circle success-icon" style="font-size: 50px; color: #4CAF50; margin-bottom: 10px;"></i>
             <h3 style="color:#4CAF50; font-size: 20px;">Registration Request Sent!</h3>
-            
+
             <div style="background: #fff5f2; border: 2px dashed #ff5722; border-radius: 10px; padding: 15px; margin: 15px 0;">
                 <p style="font-size: 14px; color: #555; margin-bottom: 5px;">Your Unique Token Number:</p>
                 <h2 id="tokenDisplay" style="color: #ff5722; font-size: 26px; letter-spacing: 2px;">VNS-00000</h2>
@@ -287,7 +304,7 @@
             <div style="text-align: left; background: #f9f9f9; padding: 15px; border-radius: 10px; border-left: 4px solid #c62828; margin-bottom: 20px;">
                 <h4 style="color: #c62828; margin-bottom: 5px;">💰 Total Fees to Pay: <span id="popupTotalFee">₹0</span></h4>
                 <p id="offerCongrats" style="color: #4CAF50; font-weight: bold; font-size: 14px; margin-bottom: 10px; display: none;">🎉 Congratulations! You got the Offer Price!</p>
-                
+
                 <h4 style="color: #c62828; margin-bottom: 5px;"><i class="fas fa-exclamation-triangle"></i> Important Rules:</h4>
                 <p style="font-size: 12px; color: #555; line-height: 1.6;">
                     • <strong>No Refund:</strong> એકવાર Payment કર્યા પછી કોઈપણ સંજોગોમાં Refund આપવામાં આવશે નહીં.<br>
@@ -299,10 +316,29 @@
             <a id="downloadSlipBtn" href="#" style="display: block; background: #ff5722; color: white; text-decoration: none; padding: 15px; border-radius: 10px; width: 100%; font-weight: bold; font-size: 15px; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(255, 87, 34, 0.3);" onclick="enableDoneButton()">
                 <i class="fas fa-download"></i> 📥 Download Registration Slip (Mandatory)
             </a>
-            
+
             <button id="doneBtn" class="btn" style="width:100%; background: #999; cursor: not-allowed; padding: 15px; font-size: 16px;" disabled onclick="window.location.href='payment.html'">🔒 Download Slip First</button>
         </div>
     </div>
+
+    <a href="#" class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
+
+    <script>
+        // --- Premium polish only: preloader, scroll progress, back-to-top ---
+        window.addEventListener('load', () => {
+            const pre = document.getElementById('preloader');
+            setTimeout(() => pre.classList.add('hide'), 400);
+        });
+        const progressBar = document.getElementById('scroll-progress');
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            progressBar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+            backToTop.classList.toggle('show', scrollTop > 400);
+        });
+        backToTop.addEventListener('click', (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    </script>
 
  <script>
         const firebaseConfig = {
@@ -319,7 +355,7 @@
         let currentType = '';
         let totalStudents = 1;
         let totalAmount = 0;
-        
+
         let currentPlan = '';
         let planPrice = 0;
         let planName = '';
@@ -345,10 +381,10 @@
             document.getElementById('card-single').classList.remove('selected');
             document.getElementById('card-group').classList.remove('selected');
             document.getElementById('card-' + type).classList.add('selected');
-            
+
             let countBox = document.getElementById('group-count-box');
             let memberCountInput = document.getElementById('memberCount');
-            
+
             if (type === 'group') {
                 countBox.style.display = 'block';
                 if(memberCountInput.value < 5) memberCountInput.value = 5;
@@ -364,14 +400,13 @@
             if(!currentType) return;
             const container = document.getElementById('pricingCards');
             const data = pricing[currentType];
-            
-            // 🟢 UPDATED: Text properly shows /member (Min 5) for groups so they know it multiplies
+
             let suffix = currentType === 'single' ? `<span style="font-size:12px; font-weight:normal; color:#666;">/ member</span>` : `<span style="font-size:12px; font-weight:normal; color:#666;">/ member (Min 5)</span>`;
 
             let p1_price = isOfferActive ? data.plan1.offer : data.plan1.old;
             let p1_strike = isOfferActive ? `<span class="strike-price">₹${data.plan1.old}</span>` : '';
             let p1_offerTag = isOfferActive ? `<div class="offer-tag">✨ Offer Valid Till 10 Oct</div>` : `<div class="popular-tag">⭐ Most Popular</div>`;
-            
+
             let p2_price = isOfferActive ? data.plan2.offer : data.plan2.old;
             let p2_strike = isOfferActive ? `<span class="strike-price">₹${data.plan2.old}</span>` : '';
             let p2_offerTag = isOfferActive ? `<div class="offer-tag">✨ Offer Valid Till 10 Oct</div>` : '';
@@ -408,10 +443,9 @@
             let countInput = document.getElementById('memberCount').value;
             totalStudents = currentType === 'single' ? 1 : parseInt(countInput);
             if(currentType === 'group' && totalStudents < 5) { alert("Group Entry requires minimum 5 members!"); return; }
-            
-            // 🟢 MAIN MULTIPLICATION LOGIC ADDED HERE 🟢
-            totalAmount = planPrice * totalStudents; 
-            
+
+            totalAmount = planPrice * totalStudents;
+
             let container = document.getElementById('dynamic-students');
             container.innerHTML = '';
             for(let i = 1; i <= totalStudents; i++) {
@@ -483,7 +517,7 @@
             form.append("caption", caption);
             try {
                 await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, { method: "POST", body: form });
-                await sleep(500); 
+                await sleep(500);
             } catch(e) {}
         }
 
@@ -497,31 +531,31 @@
             btn.disabled = false;
             btn.style.cursor = 'pointer';
             btn.style.opacity = '1';
-            btn.style.background = 'linear-gradient(45deg, #ff5722, #dd2476)'; 
+            btn.style.background = 'linear-gradient(45deg, #ff5722, #dd2476)';
             btn.innerHTML = '✅ Done & Proceed to Payment';
         }
 
         document.getElementById('vipRegistrationForm').addEventListener('submit', async function(e) {
-            e.preventDefault(); 
-            
+            e.preventDefault();
+
             let mob = document.getElementById('mobile').value;
             let btc = document.getElementById('batch').value;
             let payMethod = document.getElementById('payMethod') ? document.getElementById('payMethod').value : "Not Selected";
-            
-            if(mob.length !== 10 || !btc || !payMethod) { 
-                alert("Please provide a valid 10-digit Leader WhatsApp number, select a batch, and choose a Payment Method."); 
-                return; 
+
+            if(mob.length !== 10 || !btc || !payMethod) {
+                alert("Please provide a valid 10-digit Leader WhatsApp number, select a batch, and choose a Payment Method.");
+                return;
             }
-            
+
             document.getElementById('loaderText').innerText = "Generating Registration Slip...";
             document.getElementById('loadingOverlay').style.display = 'flex';
 
             const tokenNum = "VNS-" + Math.floor(10000 + Math.random() * 90000);
             let leaderMobile = "+" + document.getElementById('countryCode').value + " " + mob;
             let emailVal = document.getElementById('email').value || "Not Provided";
-            let dateStr = new Date().toLocaleString(); 
-            
-            let studentsData = []; 
+            let dateStr = new Date().toLocaleString();
+
+            let studentsData = [];
 
             for(let i = 1; i <= totalStudents; i++) {
                 studentsData.push({
@@ -538,13 +572,13 @@
                 type: currentType,
                 totalStudents: totalStudents,
                 totalAmount: totalAmount,
-                membershipPlan: planName,         
-                membershipPrice: planPrice,       
-                membershipValidity: planValidity, 
+                membershipPlan: planName,
+                membershipPrice: planPrice,
+                membershipValidity: planValidity,
                 mobile: leaderMobile,
                 email: emailVal,
                 batch: btc,
-                paymentMethod: payMethod, 
+                paymentMethod: payMethod,
                 date: dateStr,
                 status: "Pending Payment",
                 students: studentsData
@@ -556,23 +590,23 @@
                 headerText += `👑 <b>Plan:</b> ${planName}\n`;
                 headerText += `🗓 <b>Validity:</b> ${planValidity}\n`;
                 headerText += `🕒 <b>Batch:</b> ${btc}\n`;
-                headerText += `💳 <b>Payment Method:</b> ${payMethod}\n`; 
+                headerText += `💳 <b>Payment Method:</b> ${payMethod}\n`;
                 headerText += `💰 <b>Total Amount:</b> ₹${totalAmount} (Pending)\n`;
                 headerText += `📱 <b>Leader WhatsApp:</b> ${leaderMobile}\n`;
                 headerText += `📧 <b>Email:</b> ${emailVal}\n`;
                 headerText += `🗓 <b>Date & Time:</b> ${dateStr}`;
 
                 let approveUrl = `https://mihiratodariya6.github.io/vns-garba-and-dodhiya-class/approve.html?token=${tokenNum}`;
-                
+
                 let keyboard = { inline_keyboard: [[ { text: `⏳ PENDING - Click to Approve`, url: approveUrl } ]] };
 
                 let tgResponse = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
                     method: "POST", headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ chat_id: CHAT_ID, text: headerText, parse_mode: "HTML", reply_markup: keyboard })
                 });
-                
+
                 let tgData = await tgResponse.json();
-                
+
                 if(tgData.ok) {
                     fullData.telegramMsgId = tgData.result.message_id;
                 }
@@ -608,7 +642,7 @@
                 for(let i = 1; i <= totalStudents; i++) {
                     let s = studentsData[i-1];
                     let studentText = `👤 <b>Student ${i} Details</b>\n\n<b>Name:</b> ${s.name}\n<b>Age:</b> ${s.age} | <b>DOB:</b> ${s.dob}\n<b>Gender:</b> ${s.gender}\n<b>Personal Mobile:</b> +91 ${s.mobile}`;
-                    
+
                     await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
                         method: "POST", headers: { "Content-Type": "application/json" },
                         body: JSON.stringify({ chat_id: CHAT_ID, text: studentText, parse_mode: "HTML" })
@@ -628,7 +662,7 @@
                     document.getElementById('popupTotalFee').innerText = `₹${totalAmount}`;
                     if(isOfferActive) document.getElementById('offerCongrats').style.display = 'block';
                 } catch(e) {}
-                
+
                 document.getElementById('loadingOverlay').style.display = 'none';
                 document.getElementById('successOverlay').style.display = 'flex';
             }
