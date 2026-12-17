@@ -4,58 +4,81 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy | V&S Garba & Dodhiya Classes</title>
-    
+
     <!-- SEO Tags -->
     <meta name="description" content="Read the comprehensive Privacy Policy of V&S Garba & Dodhiya Classes. We are committed to transparency, user privacy, and providing the best offline and online Garba learning experience.">
     <meta name="keywords" content="Privacy Policy, V&S Garba Legal, Privacy, Terms of Service, Garba Classes Rules, Surat Garba Policy, User Data Protection">
     <meta name="author" content="MihirSync">
+    <link rel="icon" type="image/png" href="favicon.png">
 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        :root { --bg-light: #FFF8F0; --text-dark: #2C1810; --orange: #FF5722; --red: #C62828; }
+        :root { --bg-light: #FFF8F0; --text-dark: #2C1810; --orange: #FF5722; --red: #C62828; --gold: #D4AF37; }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
-        body { background-color: var(--bg-light); color: var(--text-dark); line-height: 1.8; }
-        
-        .header { background: var(--text-dark); padding: 20px 50px; text-align: center; border-bottom: 5px solid var(--orange); }
+        body { background-color: var(--bg-light); color: var(--text-dark); line-height: 1.8; overflow-x: hidden; }
+
+        /* Preloader + scroll progress */
+        #preloader { position: fixed; inset: 0; background: var(--bg-light); z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; transition: opacity 0.6s ease, visibility 0.6s ease; }
+        #preloader.hide { opacity: 0; visibility: hidden; }
+        .loader-ring { width: 64px; height: 64px; border: 4px solid rgba(255, 87, 34, 0.15); border-top-color: var(--orange); border-radius: 50%; animation: loaderSpin 0.9s linear infinite; }
+        @keyframes loaderSpin { to { transform: rotate(360deg); } }
+        .loader-text { font-weight: 700; letter-spacing: 2px; color: var(--red); text-transform: uppercase; font-size: 0.9rem; }
+        #scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: linear-gradient(90deg, var(--orange), var(--gold)); z-index: 1100; transition: width 0.1s ease-out; }
+
+        .header { background: var(--text-dark); padding: 20px 50px; text-align: center; border-bottom: 5px solid var(--orange); position: sticky; top: 0; z-index: 100; }
         .header a { text-decoration: none; color: white; font-size: 1.5rem; font-weight: 800; letter-spacing: 1px; }
         .header span { color: var(--orange); }
-        
+
         .container { max-width: 1100px; margin: 50px auto; padding: 50px; background: white; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); }
         h1 { color: var(--red); font-size: 2.8rem; margin-bottom: 10px; text-transform: uppercase; text-align: center; font-weight: 800; }
         .last-updated { text-align: center; color: #888; margin-bottom: 50px; font-style: italic; font-weight: 600; }
-        
+
         h2 { color: var(--orange); font-size: 1.6rem; margin-top: 50px; margin-bottom: 20px; border-bottom: 2px solid #f1f1f1; padding-bottom: 10px; }
         h3 { color: var(--text-dark); font-size: 1.3rem; margin-top: 30px; margin-bottom: 15px; }
-        
+
         p { margin-bottom: 20px; color: #444; text-align: justify; font-size: 1.05rem; }
         ul, ol { margin-left: 30px; margin-bottom: 25px; color: #444; font-size: 1.05rem; }
         li { margin-bottom: 12px; padding-left: 10px; }
-        
+
         .highlight-box { background: #fff8f5; border-left: 4px solid var(--orange); padding: 20px; margin: 30px 0; border-radius: 0 10px 10px 0; }
-        
+
         .back-btn { display: block; width: max-content; margin: 60px auto 0; text-align: center; background: linear-gradient(45deg, var(--red), var(--orange)); color: white; padding: 15px 40px; border-radius: 30px; text-decoration: none; font-weight: bold; text-transform: uppercase; transition: 0.3s; box-shadow: 0 5px 15px rgba(255, 87, 34, 0.3); }
         .back-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(198, 40, 40, 0.4); }
-        
+
+        .back-to-top { position: fixed; bottom: 30px; right: 30px; width: 46px; height: 46px; border-radius: 50%; background: var(--text-dark); color: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; text-decoration: none; opacity: 0; visibility: hidden; transition: 0.3s; z-index: 999; box-shadow: 0 10px 30px rgba(255, 87, 34, 0.1); }
+        .back-to-top.show { opacity: 1; visibility: visible; }
+        .back-to-top:hover { background: var(--orange); color: white; }
+
         @media (max-width: 768px) {
+            .header { padding: 15px 20px; }
             .container { margin: 20px; padding: 30px 20px; }
             h1 { font-size: 2rem; }
             h2 { font-size: 1.4rem; }
+            .back-to-top { bottom: 18px; right: 18px; }
         }
     </style>
 </head>
 <body>
+
+    <div id="preloader">
+        <div class="loader-ring"></div>
+        <div class="loader-text">V&amp;S Garba</div>
+    </div>
+    <div id="scroll-progress"></div>
+
     <div class="header">
         <a href="index.html">V&S <span>GARBA</span></a>
     </div>
     <div class="container">
         <h1>Privacy Policy</h1>
         <p class="last-updated">Effective Date & Last Updated: May 28, 2026</p>
-        
+
         <div class="highlight-box">
             <p style="margin:0; font-weight: 600;">Please read these terms carefully. By accessing or using our website, participating in our physical Garba & Dodhiya batches in Surat, or enrolling in our online tutorials, you acknowledge that you have read, understood, and agree to be bound by all the comprehensive details outlined in this document.</p>
         </div>
 
-        
+
 <h2>1. Introduction and Scope of Policy</h2>
 <p>Welcome to V&S Garba & Dodhiya Classes ("Company", "we", "our", "us"). We respect your privacy and are strongly committed to protecting it through our compliance with this comprehensive Privacy Policy. This extensive document serves to inform you of our policies and procedures regarding the collection, use, protection, and disclosure of personal information received from users of our website (the "Site"), as well as students enrolled in our physical batches located at Althan, Surat, and our digital/online tutoring services.</p>
 <p>This policy applies to information we collect: on this Website; in email, text, and other electronic messages between you and this Website; through mobile and desktop applications you download from this Website; and when you interact with our advertising and applications on third-party websites and services if those applications or advertising include links to this policy.</p>
@@ -156,8 +179,27 @@ Surat, Gujarat 395007, India<br>
 Phone / WhatsApp: +91 63537 57027<br>
 Attn: Kelvin Patel (Founder & Grievance Officer)</p>
 
-        
+
         <a href="index.html" class="back-btn">Return to Home Page</a>
     </div>
+
+    <a href="#" class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
+
+    <script>
+        window.addEventListener('load', () => {
+            const pre = document.getElementById('preloader');
+            setTimeout(() => pre.classList.add('hide'), 400);
+        });
+
+        const progressBar = document.getElementById('scroll-progress');
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            progressBar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+            backToTop.classList.toggle('show', scrollTop > 500);
+        });
+        backToTop.addEventListener('click', (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    </script>
 </body>
 </html>
