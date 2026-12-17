@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Contact V&S Garba & Dodhiya Classes | Althan, Surat</title>
     <link rel="icon" type="image/png" href="favicon.png">
-    
+
     <meta name="description" content="Contact V&S Garba & Dodhiya Classes at 312,3, Sai Vittorio, Althan Canal Rd, Surat. Get details about batch timings, fees, and Navratri workshops. Call +91 6353757027.">
     <meta name="keywords" content="Garba Classes Contact Surat, V&S Garba Contact Number, Dodhiya Classes Althan Surat, Navratri Garba Surat, Kelvin Patel Garba">
     <meta name="author" content="MihirSync">
-    
+
     <meta name="geo.region" content="IN-GJ">
     <meta name="geo.placename" content="Althan, Surat">
     <meta name="geo.position" content="21.1431139;72.803787">
@@ -25,20 +25,30 @@
     <style>
         :root { --bg-light: #FFF8F0; --text-dark: #2C1810; --gold: #D4AF37; --orange: #FF5722; --red: #C62828; --glass-bg: rgba(255, 255, 255, 0.85); --shadow: 0 10px 30px rgba(255, 87, 34, 0.1); }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
-        /* આડી સ્ક્રીન ખેંચાતી રોકવા માટે width: 100% ઉમેર્યું */
         body { background-color: var(--bg-light); color: var(--text-dark); overflow-x: hidden; width: 100%; }
 
         .glass { background: var(--glass-bg); backdrop-filter: blur(12px); border: 1px solid rgba(255, 87, 34, 0.2); border-radius: 15px; box-shadow: var(--shadow); }
         h1, h2, h3 { color: var(--red); text-transform: uppercase; font-weight: 800; }
 
+        /* Preloader + scroll progress */
+        #preloader { position: fixed; inset: 0; background: var(--bg-light); z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; transition: opacity 0.6s ease, visibility 0.6s ease; }
+        #preloader.hide { opacity: 0; visibility: hidden; }
+        .loader-ring { width: 64px; height: 64px; border: 4px solid rgba(255, 87, 34, 0.15); border-top-color: var(--orange); border-radius: 50%; animation: loaderSpin 0.9s linear infinite; }
+        @keyframes loaderSpin { to { transform: rotate(360deg); } }
+        .loader-text { font-weight: 700; letter-spacing: 2px; color: var(--red); text-transform: uppercase; font-size: 0.9rem; }
+        #scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: linear-gradient(90deg, var(--orange), var(--gold)); z-index: 1100; transition: width 0.1s ease-out; }
+
         /* Navbar */
         nav { position: fixed; top: 0; width: 100%; padding: 15px 50px; display: flex; justify-content: space-between; align-items: center; z-index: 1000; transition: 0.3s; }
+        nav.scrolled { padding: 10px 50px; box-shadow: 0 8px 25px rgba(44, 24, 16, 0.12); }
         .logo { display: flex; align-items: center; text-decoration: none; gap: 15px; }
-        .logo img { height: 50px; width: auto; object-fit: contain; }
+        .logo img { height: 50px; width: auto; object-fit: contain; transition: 0.3s; }
+        nav.scrolled .logo img { height: 42px; }
         .logo-text { display: flex; flex-direction: column; }
         .logo-text .main-title { font-size: 20px; font-weight: 800; color: var(--red); line-height: 1.2; }
         .nav-links a { color: var(--text-dark); text-decoration: none; margin-left: 20px; font-weight: 600; transition: 0.3s; }
         .nav-links a:hover { color: var(--orange); }
+        .nav-toggle { display: none; background: none; border: none; font-size: 1.6rem; color: var(--red); cursor: pointer; }
 
         /* Contact Header */
         .contact-header { text-align: center; padding: 120px 20px 40px; background: linear-gradient(rgba(255,248,240,0.9), rgba(255,248,240,0.9)), url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=1600') center/cover; }
@@ -55,13 +65,13 @@
         .info-item h3 { font-size: 1.2rem; margin-bottom: 5px; color: var(--text-dark); }
         .info-item p { color: #666; line-height: 1.6; }
         .info-item a { color: var(--red); text-decoration: none; font-weight: 600; }
-        
+
         .social-links { display: flex; gap: 15px; margin-top: 20px; }
         .social-links a { display: flex; justify-content: center; align-items: center; width: 45px; height: 45px; background: #eee; border-radius: 50%; color: var(--text-dark); font-size: 1.2rem; transition: 0.3s; text-decoration: none; }
         .social-links a:hover { background: var(--orange); color: white; transform: translateY(-3px); }
         .social-links a.youtube:hover { background: #FF0000; color: white; }
         .social-links a.whatsapp:hover { background: #25D366; color: white; }
-        
+
         .directions-btn { display: inline-block; margin-top: 10px; padding: 8px 15px; background: #E8F0FE; color: #1A73E8; border-radius: 5px; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: 0.3s; }
         .directions-btn:hover { background: #1A73E8; color: white; }
 
@@ -72,7 +82,7 @@
         .input-group label { display: block; margin-bottom: 8px; font-weight: 600; color: #444; }
         .input-group input, .input-group textarea { width: 100%; padding: 15px; border: 1px solid #ddd; border-radius: 10px; font-family: 'Poppins', sans-serif; font-size: 1rem; transition: 0.3s; background: #f9f9f9; }
         .input-group input:focus, .input-group textarea:focus { border-color: var(--orange); background: white; outline: none; box-shadow: 0 0 10px rgba(255, 87, 34, 0.1); }
-        
+
         .btn { width: 100%; padding: 15px; background: linear-gradient(45deg, var(--orange), var(--red)); color: white; font-size: 1.1rem; font-weight: bold; border: none; border-radius: 10px; cursor: pointer; transition: 0.3s; text-transform: uppercase; }
         .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(198, 40, 40, 0.4); }
 
@@ -80,39 +90,54 @@
         .map-container { padding: 0 10% 80px; }
         .map-iframe { width: 100%; height: 450px; border: none; border-radius: 20px; box-shadow: var(--shadow); }
 
+        /* Back to top */
+        .back-to-top { position: fixed; bottom: 30px; right: 30px; width: 46px; height: 46px; border-radius: 50%; background: var(--text-dark); color: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; text-decoration: none; opacity: 0; visibility: hidden; transition: 0.3s; z-index: 999; box-shadow: var(--shadow); }
+        .back-to-top.show { opacity: 1; visibility: visible; }
+        .back-to-top:hover { background: var(--orange); color: white; }
+
         /* ----------------------------------------------------
            POWERFUL MOBILE RESPONSIVE SETUP (AUTO-FIT)
            ---------------------------------------------------- */
         @media (max-width: 768px) {
-            nav { padding: 12px; flex-direction: column; background: var(--glass-bg); gap: 10px; }
-            .nav-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 5px; margin-left: 0; }
-            .nav-links a { margin: 0 5px; font-size: 14px; }
-            
+            nav { padding: 12px 20px; }
+            .nav-toggle { display: block; }
+            .nav-links { position: fixed; top: 0; right: -100%; height: 100vh; width: 75%; max-width: 300px; background: var(--bg-light); flex-direction: column; justify-content: center; align-items: center; gap: 25px; transition: right 0.35s ease; box-shadow: -10px 0 30px rgba(0,0,0,0.15); display: flex; }
+            .nav-links.open { right: 0; }
+            .nav-links a { margin: 0; font-size: 1.1rem; }
+
             .contact-header { padding-top: 110px; padding-bottom: 30px; }
             .contact-header h1 { font-size: 2rem; line-height: 1.2; }
             .contact-header p { font-size: 1rem; padding: 0 10px; }
-            
+
             .contact-container { grid-template-columns: 1fr; padding: 30px 5%; gap: 25px; }
             .info-box, .form-box { padding: 25px 20px; }
             .form-box h2 { font-size: 1.6rem; }
-            
+
             .map-container { padding: 0 5% 50px; }
             .map-iframe { height: 300px; }
-            
+
             .btn { padding: 12px; font-size: 1rem; }
+            .back-to-top { bottom: 18px; right: 18px; }
         }
     </style>
 </head>
 <body>
 
-    <nav class="glass">
+    <div id="preloader">
+        <div class="loader-ring"></div>
+        <div class="loader-text">V&amp;S Garba</div>
+    </div>
+    <div id="scroll-progress"></div>
+
+    <nav class="glass" id="mainNav">
         <a href="index.html" class="logo">
             <img src="vs-logo.jpg" alt="V & S Garba Logo">
             <div class="logo-text">
                 <span class="main-title">V&S GARBA</span>
             </div>
         </a>
-        <div class="nav-links">
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+        <div class="nav-links" id="navLinks">
             <a href="index.html">Home</a>
             <a href="gallery.html">Gallery</a>
             <a href="registration.html">Registration</a>
@@ -126,10 +151,10 @@
     </div>
 
     <div class="contact-container">
-        
+
         <div class="info-box">
             <h2 style="font-size: 1.8rem; margin-bottom: 30px;">Contact Info 📍</h2>
-            
+
             <div class="info-item">
                 <i class="fas fa-map-marker-alt"></i>
                 <div>
@@ -138,7 +163,7 @@
                     <a href="https://www.google.com/maps/search/?api=1&query=V%26S+GARBA+AND+DODHIYA+CLASSES+Sai+Vittorio+Althan+Canal+Rd+Surat" target="_blank" class="directions-btn"><i class="fas fa-directions"></i> Get Directions</a>
                 </div>
             </div>
-            
+
             <div class="info-item">
                 <i class="fas fa-phone-alt"></i>
                 <div>
@@ -147,7 +172,7 @@
                     <p style="font-size: 0.9rem; margin-top: 5px;">(Kelvin Patel)</p>
                 </div>
             </div>
-            
+
             <div class="info-item">
                 <i class="fas fa-clock"></i>
                 <div>
@@ -171,12 +196,12 @@
                     <label>Your Full Name</label>
                     <input type="text" id="userName" placeholder="e.g. Rahul Desai" required>
                 </div>
-                
+
                 <div class="input-group">
                     <label>Mobile Number</label>
                     <input type="tel" id="userPhone" placeholder="e.g. 9876543210" maxlength="10" minlength="10" pattern="\d{10}" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);" required>
                 </div>
-                
+
                 <div class="input-group">
                     <label>Inquiry For</label>
                     <input type="text" id="userSubject" placeholder="e.g. Morning Batch Admission" required>
@@ -195,6 +220,8 @@
         <h2 style="text-align: center; margin-bottom: 20px; font-size: 2rem;">Find Us On Map 🗺️</h2>
         <iframe class="map-iframe" src="https://maps.google.com/maps?q=V%26S%20GARBA%20AND%20DODHIYA%20CLASSES,%20312,%203,%20Sai%20Vittorio,%20Althan%20Canal%20Rd,%20Surat,%20Gujarat%20395007&t=&z=16&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
+
+    <a href="#" class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
 
     <script type="application/ld+json">
     {
@@ -220,7 +247,7 @@
       "founder": {
         "@type": "Person",
         "name": "Kelvin Patel"
-      },  
+      },
       "sameAs": [
         "https://www.instagram.com/vnsgarbanddodhiya/",
         "https://www.youtube.com/@VNSGARBAGROUP"
@@ -229,21 +256,53 @@
     </script>
 
     <script>
+        // Preloader
+        window.addEventListener('load', () => {
+            const pre = document.getElementById('preloader');
+            setTimeout(() => pre.classList.add('hide'), 400);
+        });
+
+        // Scroll progress + navbar shrink + back-to-top
+        const navEl = document.getElementById('mainNav');
+        const progressBar = document.getElementById('scroll-progress');
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            progressBar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+            navEl.classList.toggle('scrolled', scrollTop > 60);
+            backToTop.classList.toggle('show', scrollTop > 500);
+        });
+        backToTop.addEventListener('click', (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+        // Mobile nav toggle
+        const navToggle = document.getElementById('navToggle');
+        const navLinks = document.getElementById('navLinks');
+        navToggle.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('open');
+            navToggle.setAttribute('aria-expanded', isOpen);
+            navToggle.innerHTML = isOpen ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+        navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+            navToggle.innerHTML = '<i class="fas fa-bars"></i>';
+        }));
+
         document.getElementById('contactForm').addEventListener('submit', function(e) {
-            e.preventDefault(); 
-            
+            e.preventDefault();
+
             const name = document.getElementById('userName').value;
             const phone = document.getElementById('userPhone').value;
             const subject = document.getElementById('userSubject').value;
             const message = document.getElementById('userMessage').value;
-            
+
             if(phone.length !== 10) {
                 alert("Please enter exactly 10 digits for your mobile number.");
                 return;
             }
-            
+
             const whatsappText = `*New Website Inquiry!* 🌟%0A%0A*Name:* ${name}%0A*Mobile:* ${phone}%0A*Inquiry For:* ${subject}%0A*Message:* ${message}%0A%0A_(Sent from V&S Garba Contact Page)_`;
-            
+
             window.open(`https://wa.me/916353757027?text=${whatsappText}`, '_blank');
         });
     </script>
